@@ -1,0 +1,71 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  terraformVersion: '1.5.7'
+  workingDirectory: '$(System.DefaultWorkingDirectory)'
+
+stages:
+
+# =========================
+# STAGE 1: INIT + PLAN
+# =========================
+- stage: TerraformPlan
+  displayName: "Terraform Init & Plan"
+  jobs:
+  - job: Plan
+    steps:
+
+    - checkout: self
+
+    - task: AzureCLI@2
+      displayName: "Terraform Init & Plan"
+      inputs:
+        azureSubscription: 'aks-terraform-conn'
+        scriptType: bash
+        scriptLocation: inlineScript
+        inlineScript: |
+          cd $(workingDirectory)
+
+          echo "Initializing Terraform..."
+          terraform init
+
+          echo "Running Terraform Plan..."
+          terraform plan -out=tfplan
+
+    - publish: tfplan
+      artifact: tfplan
+
+# =========================
+# STAGE 2: APPLY
+# =========================
+- stage: TerraformApply
+  displayName: "Terraform Apply"
+  dependsOn: TerraformPlan
+  condition: succeeded()
+
+  jobs:
+  - job: Apply
+    steps:
+
+    - checkout: self
+    - download: current
+      artifact: tfplan
+
+    - task: AzureCLI@2
+      displayName: "Terraform Apply"
+      inputs:
+        azureSubscription: 'aks-terraform-conn'
+        scriptType: bash
+        scriptLocation: inlineScript
+        inlineScript: |
+          cd $(workingDirectory)
+
+          echo "Initializing Terraform again..."
+          terraform init
+
+          echo "Applying Terraform..."
+          terraform apply -auto-approve tfplan
