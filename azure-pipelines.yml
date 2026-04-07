@@ -2,7 +2,7 @@ trigger:
 - main
 
 pool:
-  vmImage: 'Aks pool'
+  name: 'Aks pool'
 
 variables:
   terraformVersion: '1.5.7'
