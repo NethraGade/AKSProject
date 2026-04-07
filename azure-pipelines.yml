@@ -56,19 +56,19 @@ stages:
       artifact: tfplan
 
     - task: AzureCLI@2
-  displayName: "Terraform Apply"
-  inputs:
-    azureSubscription: 'aks-terraform-conn'
-    scriptType: bash
-    scriptLocation: inlineScript
-    inlineScript: |
-      cd $(workingDirectory)
+      displayName: "Terraform Apply"
+      inputs:
+       azureSubscription: 'aks-terraform-conn'
+       scriptType: bash
+       scriptLocation: inlineScript
+       inlineScript: |
+         cd $(workingDirectory)
 
-      echo "Initializing Terraform again..."
-      terraform init
+         echo "Initializing Terraform again..."
+         terraform init
 
-      echo "Listing files..."
-      ls -R
+         echo "Listing files..."
+         ls -R
 
-      echo "Applying Terraform..."
-      terraform apply -auto-approve $(Pipeline.Workspace)/tfplan/tfplan
+         echo "Applying Terraform..."
+         terraform apply -auto-approve $(Pipeline.Workspace)/tfplan/tfplan
