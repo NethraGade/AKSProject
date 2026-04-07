@@ -2,7 +2,7 @@ trigger:
 - main
 
 pool:
-  vmImage: 'ubuntu-latest'
+  vmImage: 'Aks pool'
 
 variables:
   terraformVersion: '1.5.7'
