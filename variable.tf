@@ -1,5 +1,5 @@
 variable "resource_group_name" {
-  default = "cloudops-aks-RG"
+  default = "cloudopsinnovative-aks-rg"
 }
 
 variable "location" {
