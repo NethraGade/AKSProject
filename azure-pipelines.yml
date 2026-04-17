@@ -24,7 +24,7 @@ stages:
     - task: AzureCLI@2
       displayName: "Terraform Init & Plan"
       inputs:
-        azureSubscription: 'aks-terraform-conn'
+        azureSubscription: 'cloudops-aks-sub'
         scriptType: bash
         scriptLocation: inlineScript
         inlineScript: |
@@ -58,7 +58,7 @@ stages:
     - task: AzureCLI@2
       displayName: "Terraform Apply"
       inputs:
-       azureSubscription: 'aks-terraform-conn'
+       azureSubscription: 'cloudops-aks-sub'
        scriptType: bash
        scriptLocation: inlineScript
        inlineScript: |
