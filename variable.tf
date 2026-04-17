@@ -3,7 +3,7 @@ variable "resource_group_name" {
 }
 
 variable "location" {
-  default = "UK South"
+  default = "westeurope"
 }
 
 variable "cluster_name" {
