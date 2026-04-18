@@ -1,5 +1,5 @@
 trigger:
-- main
+- none
 
 pool:
   name: 'Aks pool'
@@ -24,7 +24,7 @@ stages:
     - task: AzureCLI@2
       displayName: "Terraform Init & Plan"
       inputs:
-        azureSubscription: 'cloudops-aks-sub'
+        azureSubscription: 'cloudops-aks-con'
         scriptType: bash
         scriptLocation: inlineScript
         inlineScript: |
@@ -58,7 +58,7 @@ stages:
     - task: AzureCLI@2
       displayName: "Terraform Apply"
       inputs:
-       azureSubscription: 'cloudops-aks-sub'
+       azureSubscription: 'cloudops-aks-con'
        scriptType: bash
        scriptLocation: inlineScript
        inlineScript: |
