@@ -7,7 +7,7 @@ variable "location" {
 }
 
 variable "cluster_name" {
-  default = "cloudops-aks-cluster"
+  default = "cloudops-aks-cluster-demo"
 }
 
 variable "dns_prefix" {
