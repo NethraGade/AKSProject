@@ -7,7 +7,7 @@ resource "azurerm_kubernetes_cluster" "aks" {
   default_node_pool {
     name       = "nodepool1"
     node_count = 1
-    vm_size    = "Standard_DS2_v2" # cheap VM
+    vm_size    = "Standard_D2pds_v5" # cheap VM
   }
 
   identity {
