@@ -13,3 +13,11 @@ variable "cluster_name" {
 variable "dns_prefix" {
   default = "cloudopsaks"
 }
+
+variable "acr_name" {
+  default = "cloudopsacrdemo"
+}
+
+variable "acr_resource_group" {
+  default = "cloudops-acr-rg"
+}
